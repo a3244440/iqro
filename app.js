@@ -1,0 +1,169 @@
+{
+const Q=window.IQRO_DATA,N=77429;
+/* Kazakh: every text is written in Russian in the code and looked up here */
+const KK=window.IQRO_KK;
+let lang="ru";try{lang=localStorage.getItem("iqro1lang")||(/^kk/i.test(navigator.language)?"kk":"ru")}catch(e){}document.documentElement.lang=lang;
+const L=s=>lang==="kk"&&KK[s]||s,gl=w=>lang==="kk"?w[4]:w[1];
+const M=[[103,1,3],[102,1,4],[102,5,8],[99,1,5],[99,6,8],[104,1,4],[104,5,9],[93,1,5],[93,6,11]].map(([s,f,t])=>({s,f,t,id:s+"-"+f}));
+/* Episodes: v = shot, i = ice left, u = sun position 0..1 */
+const EP={"103-1":{n:"Серия 1. Что он продаёт?",x:[
+ {v:"wide",i:1,u:.1,w:"Полдень. Старый рынок",t:"Человек продаёт лёд. Покупателей пока нет."},
+ {v:"two",i:.95,u:.2,w:"Проводник",t:"Как думаешь, что он продаёт?"},
+ {v:"two",i:.9,u:.25,w:"Гость",t:"Лёд. Это же видно."},
+ {v:"ice",i:.75,u:.35,w:"Проводник",t:"Смотри дольше. Он продаёт то, что уходит, даже когда он стоит на месте."},
+ {v:"sky",i:.7,u:.55,a:1,t:"Клянусь временем."},
+ {v:"sky",i:.7,u:.7,w:"Из тафсира",t:"«Аср» понимают как время вообще и как предвечерние часы, когда день уже уходит."},
+ {v:"ice",i:.6,u:.75,w:"Гость",t:"Он что-то кричит. Слышишь?"}]},
+"103-2":{n:"Серия 2. Крик продавца",x:[
+ {v:"ice",i:.55,u:.75,w:"Продавец",t:"Сжальтесь над тем, чей капитал тает!"},
+ {v:"two",i:.5,u:.8,w:"Гость",t:"Пусть подождёт. К вечеру кто-нибудь купит."},
+ {v:"ice",i:.25,u:.85,w:"Проводник",t:"Он-то подождёт. Лёд не подождёт."},
+ {v:"wide",i:.2,u:.9,a:2,t:"Поистине, человек в убытке."},
+ {v:"ice",i:.15,u:.92,w:"Из тафсира ар-Рази",t:"Один из прежних учёных рассказывал: смысл этого аята он понял, услышав такого продавца."},
+ {v:"two",i:.1,u:.95,w:"Гость",t:"Значит, проиграют все?"}]},
+"103-3":{n:"Серия 3. Четыре огня",x:[
+ {v:"wide",i:.08,u:1,w:"Проводник",t:"Все. Кроме тех, кто успел обменять."},
+ {v:"lamp",l:1,u:1,w:"Первый огонь",t:"Те, кто уверовал."},
+ {v:"lamp",l:2,u:1,w:"Второй огонь",t:"Кто совершал праведные дела."},
+ {v:"lamp",l:3,u:1,w:"Третий огонь",t:"Кто заповедал другим истину."},
+ {v:"lamp",l:4,u:1,w:"Четвёртый огонь",t:"И заповедал другим терпение."},
+ {v:"lamp",l:4,u:1,a:3,t:""},
+ {v:"lamp",l:4,u:1,w:"Из тафсира",t:"Первые два спасают тебя самого. Вторые два — о тех, кто рядом с тобой."}]},
+"103-9":{n:"Финал. Твой лёд",x:[
+ {v:"two",i:.05,u:1,w:"Гость",t:"Бедный продавец. Весь день, и лёд почти растаял."},
+ {v:"two",i:.04,u:1,w:"Проводник",t:"А твой?"},
+ {v:"ice",i:.03,u:1,w:"",t:"Этот матч забрал часть твоего времени: %T. Ты обменял её на суру."},
+ {v:"ice",i:.02,u:1,w:"",t:"На что уйдёт остальное сегодня?"},
+ {v:"black",w:"",t:"Подумай."}]}};
+const GAP=[1,3,7,14,30],KEY="iqro1",app=document.getElementById("app"),$=i=>document.getElementById(i);
+const day=(d=0)=>{const x=new Date();x.setDate(x.getDate()+d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,0)+"-"+String(x.getDate()).padStart(2,0)};
+const nice=s=>{const[y,m,d]=s.split("-");return new Date(y,m-1,d).toLocaleDateString(lang==="kk"?"kk-KZ":"ru-RU",{day:"numeric",month:"long"})};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let P=load(KEY)||{m:{},l:{},g:[]},S=load(KEY+"s2"),pick=null,ref=null,saving=Promise.resolve(),G=null,tm=0,view="home",mute=load(KEY+"q")===1,ac=null;
+P.e=P.e||{};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const merge=(a,b)=>{const m={...a.m};for(const k in b.m||{})if(!m[k]||b.m[k].n>m[k].n)m[k]=b.m[k];const g=new Map([...(a.g||[]),...(b.g||[])].map(x=>[x.t,x]));return{m,l:{...a.l,...b.l},e:{...a.e,...b.e},g:[...g.values()].sort((x,y)=>x.t-y.t).slice(-100)}};
+const save=()=>{put(KEY,P);if(ref){const v=JSON.parse(JSON.stringify(P));saving=saving.then(()=>ref.set(v)).catch(()=>{})}};
+const keep=()=>put(KEY+"s2",S);
+const mi=id=>M.find(x=>x.id===id),ay=(s,a)=>Q[s].a[a-1],sn=s=>lang==="kk"?Q[s].kn:Q[s].n,name=m=>sn(m.s)+(m.f===1&&m.t===Q[m.s].a.length?"":lang==="kk"?", "+m.f+"–"+m.t+"-аяттар":", аяты "+m.f+"–"+m.t);
+const pct=()=>{const c={};for(const s in Q)Q[s].a.flat().forEach(w=>c[w[2]]=w[3]);return Object.keys(P.l).reduce((x,k)=>x+(c[k]||0),0)/N*100};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,0)+":"+String(Math.floor(s%60)).padStart(2,0);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* wooden knocks, no melody */
+function knock(f,d=.07,v=.25){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type="triangle";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const buzz=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
+/* ---------- 3D ---------- */
+let G3=null,lastShot=["hero",{}],flat=load(KEY+"3")===0;
+const g3=(v,o={})=>{lastShot=[v,o];document.body.dataset.v=v;G3&&G3.shot(v,o)};
+const lit=()=>{if(!S||!S.st)return 0;const e=S.st.filter(x=>x.k==="ep").length||1;return S.st.slice(0,S.i).filter(x=>x.k==="ep").length/e};
+const no3=()=>{document.body.classList.remove("g3");try{G3&&G3.stop()}catch(e){}G3=null};
+async function load3(){if(flat||G3)return;try{const m=await import("./scene3d.js");if(flat||G3)return;const old=$("c3"),c=old.cloneNode();old.replaceWith(c);const g=m.start(c,()=>{no3();flat=true});g.onready=()=>{G3=g;document.body.classList.add("g3");g.shot(...lastShot);scr()};}catch(e){no3()}}
+const scr=()=>G3&&G3.run(view!=="home"||scrollY<innerHeight*.62);addEventListener("scroll",scr,{passive:true});
+const seg=(n,t,x)=>`<div class="seg">${esc(x)} ${Array.from({length:t},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`;
+/* ---------- voice: Russian text only, the ayah itself is never synthesised ---------- */
+let T=null,vt=0,src=null,how="";
+const LN=["Человек продаёт лёд. Покупателей пока нет.","Как думаешь, что он продаёт?","Лёд. Это же видно.","Смотри дольше. Он продаёт то, что уходит, даже когда он стоит на месте.","Клянусь временем.","«Аср» понимают как время вообще и как предвечерние часы, когда день уже уходит.","Он что-то кричит. Слышишь?","Сжальтесь над тем, чей капитал тает!","Пусть подождёт. К вечеру кто-нибудь купит.","Он-то подождёт. Лёд не подождёт.","Поистине, человек в убытке.","Один из прежних учёных рассказывал: смысл этого аята он понял, услышав такого продавца.","Значит, проиграют все?","Все. Кроме тех, кто успел обменять.","Те, кто уверовал.","Кто совершал праведные дела.","Кто заповедал другим истину.","И заповедал другим терпение.","Первые два спасают тебя самого. Вторые два — о тех, кто рядом с тобой.","Бедный продавец. Весь день, и лёд почти растаял.","А твой?","Этот матч забрал","На что уйдёт остальное сегодня?","Подумай.","Лёд растаял, но ты ещё здесь. Начни снова, сынок.","Теперь не спеши. Читай так, чтобы услышало сердце.","Малое, но каждый день. Возвращайся завтра."];
+const ctx=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+/* the grandfather recording, one file per phrase of LN */
+const CL={},clip=i=>CL[i]=CL[i]||fetch("voice/"+String(i).padStart(2,0)+".mp3").then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ctx().decodeAudioData(b)).catch(e=>{delete CL[i];throw e});
+const warm=()=>LN.reduce((p,_,i)=>p.then(()=>clip(i)).catch(()=>{}),Promise.resolve());
+const hush=()=>{vt++;try{src&&src.stop()}catch(e){}src=null;try{T&&T.stop()}catch(e){}try{self.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+const late=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(Error("late")),ms))]);
+const byRec=t=>{const i=LN.findIndex(x=>t.startsWith(x)),me=vt;if(i<0)return null;return (async()=>{const a=await late(clip(i),6000);if(me!==vt)return;const c=ctx();if(c.state!=="running")await late(c.resume(),1500);if(me!==vt)return;await late(new Promise(ok=>{src=c.createBufferSource();src.buffer=a;src.connect(c.destination);src.onended=ok;src.start()}),a.duration*1e3+4000)})()};
+const byPhone=t=>late(new Promise((ok,no)=>{const y=self.speechSynthesis;if(!y||!self.SpeechSynthesisUtterance)return no(Error("none"));const v=y.getVoices().filter(x=>/^ru/i.test(x.lang)),m=v.find(x=>/yuri|юрий|male|dmitri|pavel|maxim/i.test(x.name)&&!/female/i.test(x.name))||v[0],s=new SpeechSynthesisUtterance(t);s.lang="ru-RU";if(m)s.voice=m;s.rate=.82;s.pitch=.6;let on=0;s.onstart=()=>on=1;s.onend=()=>on?ok():no(Error("silent"));s.onerror=no;setTimeout(()=>on||no(Error("nostart")),2500);y.cancel();y.speak(s);byPhone.k=s}),6000+t.length*170);
+async function talk(text){hush();const me=vt;if(mute||!text||lang==="kk")return false; /* the recording is in Russian only */how="";
+ for(const[n,f]of[["запись дедушки",()=>byRec(text)],["встроенный голос",()=>T&&late(T.speak(text,{voice:"buttery",rate:.82,language:"ru"}),6000+text.length*160)],["голос телефона",()=>byPhone(text)]]){const p=f();if(!p)continue;try{await p;if(me===vt)how=n;return me===vt}catch(e){if(me!==vt)return false;if(n==="встроенный голос"){try{T.stop()}catch(_){}T=null}}}return false}
+(async()=>{try{T=await claude.use("tts")}catch(e){}})();
+addEventListener("pointerup",()=>{try{ctx().resume();warm();if(self.speechSynthesis){const s=new SpeechSynthesisUtterance(" ");s.volume=0;speechSynthesis.speak(s)}}catch(e){}},{once:true});
+/* ---------- drawing ---------- */
+const man=(x,y,k,robe,head,o="")=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-26 110C-30 40-22 4 0 0C22 4 30 40 26 110Z" fill="${robe}"/><path d="M4 1C22 6 30 40 26 110H8Z" fill="#000" opacity=".18"/><circle cy="-14" r="15" fill="#b87b4e"/>${head}${o}</g>`;
+const turban='<path d="M-18-16C-20-36 20-36 18-16C8-22-8-22-18-16Z" fill="#efe0c4"/><path d="M-15-22Q2-14 17-22" stroke="#c9b28c" stroke-width="3" fill="none"/>';
+const hood='<path d="M-19 4C-24-36 24-36 19 4C10-2-10-2-19 4Z" fill="#6d4427"/>',hair='<path d="M-16-10C-20-36 20-36 16-10C8-4-8-4-16-10Z" fill="#2a1a12"/>';
+const iceG=(k)=>`<g><ellipse class="pud" cx="0" cy="3" rx="64" ry="7" fill="#9fd6e4" opacity=".75" style="transform:scaleX(${1.15-k*.7})"/><g class="ice" style="transform:scale(${.25+k*.75},${.06+k*.94})"><path d="M-46 0L-42-66L-8-74L44-68L48 0Z" fill="#c9eef7"/><path d="M12 0L10-71L44-68L48 0Z" fill="#8fcbdc"/><path d="M-42-66L-8-74L44-68L10-62Z" fill="#f4fdff"/><path d="M-32-12L-24-50M-14-20L-10-44" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g></g>`;
+const VB={hero:"0 0 360 330",wide:"0 -60 360 400",two:"-15 120 210 192",ice:"168 150 170 156",sky:"0 0 360 200",lamp:"60 90 250 230",black:"0 0 1 1"};
+function scene(v,k=1,u=.2,l=0){if(v==="black")return `<svg viewBox="0 0 1 1"></svg>`;const n=u>.95;
+ return `<svg viewBox="${VB[v]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7b572"/><stop offset="1" stop-color="#f3d6a0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a2030"/><stop offset="1" stop-color="#c4562f"/></linearGradient></defs>
+ <rect x="-200" y="-200" width="800" height="700" fill="url(#g1)"/><rect class="sky" x="-200" y="-200" width="800" height="700" fill="url(#g2)" opacity="${u}"/>
+ <g class="sun" style="transform:translate(${70+u*190}px,${46+u*92}px)"><circle r="30" fill="#ffe9b0" opacity=".35"/><circle r="20" fill="#fff0c4"/></g>
+ <path d="M-200 150H-20V120H40V146H70C70 118 118 118 118 146H150V128H214V150H250V112H300V138H600V360H-200Z" fill="${n?"#5a3527":"#c08a55"}"/>
+ <path d="M-200 186H30V168H92V190H238V170H600V400H-200Z" fill="${n?"#472818":"#a56e3f"}"/><path d="M44 240V206C44 190 74 190 74 206V240ZM270 240V208C270 190 302 190 302 208V240Z" fill="#5b341d"/>
+ <g class="wk" opacity=".55">${man(0,176,.5,"#6b452c",turban)}${man(34,180,.46,"#8a5a34",hood)}</g>
+ <rect x="-200" y="236" width="800" height="300" fill="${n?"#5b3822":"#cf9d62"}"/><path d="M-200 262Q80 246 360 270T600 262V500H-200Z" fill="${n?"#4a2c1a":"#bd8850"}"/>
+ ${v==="lamp"?[0,1,2,3].map(i=>`<g transform="translate(${122+i*42} 212)">${i<l?'<circle cy="-14" r="25" fill="#ffd77a" opacity=".28"/><path d="M0-34C14-18 11-4 0-2C-11-4-14-18 0-34Z" fill="#ffcf5c"/><path d="M0-22C6-14 5-5 0-4C-5-5-6-14 0-22Z" fill="#fff6d8"/>':""}<path d="M-17 2C-14 20 14 20 17 2Z" fill="#a9572c"/><path d="M4 2H17C14 16 8 16 2 15Z" fill="#7c3c1c"/><rect x="-6" y="14" width="12" height="60" fill="#5b341d"/></g>`).join("")
+ :`<path d="M176 148H336L326 176H186Z" fill="#a8412a"/><path d="M196 148H220L216 176H200ZM246 148H270L268 176H246ZM296 148H318L310 176H294Z" fill="#e9d2a6"/><path d="M190 172V290M322 172V290" stroke="#5b341d" stroke-width="6"/>
+ ${man(302,196,.68,"#e3cfa9",turban)}<g transform="translate(244 252)">${iceG(k)}<path class="dr" d="M-30 6q4 8 0 10q-4-2 0-10" fill="#c9eef7"/><path class="dr" style="animation-delay:.7s" d="M22 6q4 8 0 10q-4-2 0-10" fill="#c9eef7"/></g><path d="M176 254H314V266H176Z" fill="#7a4a28"/><path d="M176 266H314V272H176Z" fill="#4e2c16"/><path d="M190 270V300M302 270V300" stroke="#4e2c16" stroke-width="8"/>
+ ${man(62,206,.82,"#b9602f",hair)}${man(112,202,.86,"#7a4d2e",hood)}`}</svg>`}
+/* ---------- match plan ---------- */
+const R=(s,f,t)=>{const r=[];for(let a=f;a<=t;a++)ay(s,a).forEach((w,i)=>r.push([a,i]));return r};
+function plan(m){const st=[];for(let a=m.f;a<=m.t;a++){const r=R(m.s,a,a),ch=r.length>5?[r.slice(0,Math.ceil(r.length/2)),r.slice(Math.ceil(r.length/2))]:[r];
+  ch.forEach(c=>{st.push({k:"g",l:1,r:c});if(c.length>1)st.push({k:"g",l:2,r:c})});st.push({k:"g",l:3,r});st.push({k:"say",f:a,t:a});st.push({k:"ep",a})}
+ st.push({k:"g",l:3,r:R(m.s,1,m.t),fin:1},{k:"say",f:1,t:m.t,fin:1});if(EP[m.s+"-9"]&&m.t===Q[m.s].a.length)st.push({k:"ep",a:9});return st}
+function begin(id,only){S={m:id,i:0,st:only?plan(mi(id)).filter(x=>x.fin):plan(mi(id)),el:0,h:0,best:0,T:6};keep();count(go)}
+function count(cb){view="cnt";let n=3;const f=()=>{g3("calm",{ice:1,u:.2,lit:0});app.innerHTML=`<div class="mid"><p style="text-align:center">${["",L("Начали"),L("Только это"),L("Уберите всё лишнее")][n]||""}</p><div id="cnt">${n}</div></div>`;knock(260+(3-n)*60)};f();clearInterval(tm);tm=setInterval(()=>{if(--n>0)f();else{clearInterval(tm);cb()}},800)}
+function step(){S.i++;keep();go()}
+function go(){hush();clearInterval(tm);clearTimeout(tm);G=null;scrollTo(0,0);const s=S.st[S.i];if(!s)return end();if(s.k==="g")return s.l===1?look(s):wave(s);if(s.k==="say")return say(s);film(mi(S.m).s+"-"+s.a,step,ay(mi(S.m).s,s.a>8?1:s.a),s.a)}
+const line=(r,g)=>{const s=mi(S.m).s;return `<div class="text">${r.map(([a,i])=>{const w=ay(s,a)[i];return `<span class="w ar">${w[0]}${g?`<small>${esc(gl(w))}</small>`:""}</span>${i===ay(s,a).length-1?`<span class="num">${a}</span>`:""}`}).join("")}</div>`};
+const day3=()=>S&&S.st?.12+.75*S.i/S.st.length:.35;
+function look(s){view="look";g3("calm",{ice:1,u:day3(),lit:lit()});app.innerHTML=`<div class="mid"><h1>${L("Прочитай вслух и запомни")}</h1>${line(s.r,1)}<p class="s">${L("Потом слова разбегутся по рынку. Собирай их по порядку, пока лёд не растаял.")}</p><button class="go" id="run">${L("Собирать")}</button><p class="s" style="margin-top:14px"><a href="https://quran.com/${mi(S.m).s}/${s.r[0][0]}" target="_blank" rel="noopener">${L("Послушать чтеца на quran.com")}</a></p></div>`}
+/* ---------- real-time wave ---------- */
+function wave(s){view="play";const sr=mi(S.m).s,q=s.r.map(([a,i])=>ay(sr,a)[i]),has=new Set(q.map(w=>w[0]));
+ let dec=Q[sr].a.flat().filter(w=>!has.has(w[0]));if(dec.length<2)dec=Object.values(Q).flatMap(x=>x.a.flat()).filter(w=>!has.has(w[0]));const dn=s.l===3||q.length<3?2:0;
+ G={s,q,p:0,ice:100,co:S.co||0,cards:{},free:shuf([0,1,2,3,4,5]),dec:shuf(dec).slice(0,dn),t0:0,bad:0,last:performance.now(),at:performance.now(),pause:0};
+ const eps=S.st.filter(x=>x.k==="ep"&&x.a<9).length,ep0=S.st.slice(0,S.i).filter(x=>x.k==="ep"&&x.a<9).length;g3("play",{ice:1,from:1,u:day3(),lit:lit()});
+ app.innerHTML=`<div class="play fast" id="pl"><div class="hud"><button id="ps">${L("Пауза")}</button><b id="ck">${fmt(S.el)}</b><button id="mu" aria-pressed="${mute}">${mute?L("Звук выкл"):L("Звук вкл")}</button></div><div class="icebox"><svg viewBox="-150 -86 300 104" role="img" aria-label="${L("Лёд: ваш запас времени")}">${iceG(1)}<path d="M-90 8H90V16H-90Z" fill="#7a4a28"/></svg>${seg(ep0+1,eps+1,s.fin?L("Финал"):L("Аят")+" "+s.r[0][0])}<div id="cb"></div></div><div id="ask"><span class="s" id="as"></span><strong id="aw"></strong><div id="got" class="ar"></div></div><div id="fld"></div></div>`;
+ deal();ask();cancelAnimationFrame(tm);requestAnimationFrame(tick)}
+function deal(){const g=G,want={};for(let i=g.p;i<Math.min(g.p+6-g.dec.length,g.q.length);i++)want["s"+i]=g.q[i];g.dec.forEach((w,i)=>want["d"+i]=w);
+ for(const k in g.cards)if(!want[k]){g.free.push(g.cards[k].o);g.cards[k].el.remove();delete g.cards[k]}
+ shuf(g.free);for(const k of shuf(Object.keys(want)))if(!g.cards[k]){const o=g.free.shift(),b=document.createElement("button");b.className="c ar";b.dataset.c=k;b.textContent=want[k][0];b.style.left=o%2?"calc(50% + 5px)":"5px";b.style.top=`calc(${Math.floor(o/2)*33.3}% + 6px)`;$("fld").append(b);g.cards[k]={el:b,o,w:want[k],ph:Math.random()*6}}}
+function ask(){const g=G;$("as").textContent=g.s.l===1?L("Найди слово"):g.s.fin?L("Весь отрывок. Что дальше?"):g.s.l===3?L("Есть лишние слова. Что дальше?"):L("По памяти. Что дальше?");$("aw").textContent=g.s.l===1?gl(g.q[g.p]):"";$("got").textContent=g.q.slice(0,g.p).slice(-4).map(w=>w[0]).join(" ")}
+function hint(){const c=G.cards["s"+G.p];if(c&&!c.gl){c.gl=1;c.el.classList.add("glow");S.h++}}
+function tick(n){const g=G;if(!g||view!=="play")return;const d=Math.min((n-g.last)/1e3,.1);g.last=n;if(!g.pause&&!document.hidden){S.el+=d;g.t0+=d;g.ice-=d*100/(S.T*4.5);
+  for(const k in g.cards){const c=g.cards[k];c.ph+=d*(.9+g.co*.04);c.el.style.transform=`translate(${Math.sin(c.ph)*4}px,${Math.cos(c.ph*1.3)*4}px)`}
+  if(g.t0>S.T*1.6)hint();const k=Math.max(g.ice,0)/100;G3&&G3.ice(k);const e=document.querySelector(".ice");e.style.transform=`scale(${.25+k*.75},${.06+k*.94})`;document.querySelector(".pud").style.transform=`scaleX(${1.15-k*.7})`;$("pl").style.background=k<.3?"#5e1f12":"";$("ck").textContent=fmt(S.el);
+  if(g.ice<=0){S.T=Math.min(S.T*1.35,11);S.co=0;G=null;knock(90,.4);buzz(200);view="melt";g3("calm",{ice:0,heat:.8});talk("Лёд растаял, но ты ещё здесь. Начни снова, сынок.");app.innerHTML=`<div class="mid"><h1>${L("Лёд растаял")}</h1><p>${L("Посмотри на аят ещё раз. Рынок станет чуть спокойнее.")}</p>${line(g.s.r,1)}<button class="go" id="run">${L("Ещё раз")}</button></div>`;return}}
+ requestAnimationFrame(tick)}
+function tap(b){const g=G,k=b.dataset.c,c=g.cards[k];if(!c||g.pause||g.p>=g.q.length)return;const w=g.q[g.p];
+ if(c.w[0]===w[0]){const me="s"+g.p;if(k!==me){const x=g.cards[me];g.cards[k]=x;if(x)x.el.dataset.c=k;g.cards[me]=c}
+  S.T=Math.max(1.8,Math.min(11,S.T*.75+Math.min(g.t0,8)*1.9*.25));g.t0=0;g.bad=0;g.p++;g.co++;S.co=g.co;S.best=Math.max(S.best||0,g.co);g.ice=Math.min(100,g.ice+24);P.l[w[2]]=1;knock(300+Math.min(g.co,14)*28);buzz(12);G3&&G3.hit();
+  const cb=$("cb");cb.innerHTML=g.co>1?`${g.co}<small>${L("подряд")}</small>`:"";cb.classList.remove("p");void cb.offsetWidth;cb.classList.add("p");
+  if(g.p===g.q.length){$("got").textContent=g.q.slice(-4).map(x=>x[0]).join(" ");$("as").textContent=L("Собрано");$("aw").textContent="";deal();g.pause=1;save();setTimeout(()=>{if(G===g)step()},650);return}
+  deal();ask()}
+ else{g.bad++;g.co=S.co=0;$("cb").textContent="";g.ice-=13;G3&&G3.miss();knock(120,.16);buzz([30,40,30]);b.classList.add("no");setTimeout(()=>b.classList.remove("no"),260);if(g.bad>1)hint()}}
+function say(s,open){view="say";g3("calm",{ice:1,u:day3(),lit:lit()});if(open)hush();else if(!s.n)talk("Теперь не спеши. Читай так, чтобы услышало сердце.");const m=mi(S.m);app.innerHTML=`<div class="mid"><h1>${open?L("Сравни с тем, что прочитал"):L("Лёд замер. Прочитай наизусть")}</h1>${open?line(R(m.s,s.f,s.t)):`<p>${lang==="kk"?(s.f===s.t?s.f+"-аят":s.f+"–"+s.t+"-аяттар"):s.f===s.t?"Аят "+s.f:"Аяты "+s.f+"–"+s.t}${L(", вслух, не торопясь. Здесь скорость не важна.")}</p>`}${open?`<div class="two"><button id="bad">${L("Была ошибка")}</button><button class="go" id="ok" style="min-height:48px;font-size:17px">${L("Без ошибок")}</button></div>`:`<button class="go" id="op">${L("Прочитал, проверить")}</button>`}</div>`}
+function said(ok){const s=S.st[S.i],m=mi(S.m);if(s.fin)S.win=ok;else if(!ok&&(s.n||0)<2)S.st.splice(S.i+1,0,{k:"g",l:1,r:R(m.s,s.f,s.t).slice(0,99)},{...s,n:(s.n||0)+1});step()}
+/* ---------- story ---------- */
+function film(id,done,words,a){view="film";const e=EP[id];if(!e){g3("calm",{lit:lit()});app.innerHTML=`<div class="mid"><h1>${lang==="kk"?a+"-аят ашылды":"Аят "+a+" открыт"}</h1><p class="s">${L("История к этой суре ещё не снята. Пока — смысл по словам.")}</p>${line(R(mi(S.m).s,a,a),1)}<button class="go" id="sk">${L("Дальше")}</button></div>`;film.d=done;return}
+ P.e[id]=1;save();film.d=done;let i=0;const sh=()=>{const x=e.x[i];if(!x||view!=="film")return;const p=e.x[i-1]||x,t=L(x.t).replace("%T",lang==="kk"?(S?Math.max(1,Math.round(S.el/60))+" минут":"бірнеше минут"):S?(k=>k+(k%10===1&&k%100!==11?" минуту":k%10>1&&k%10<5&&(k%100<11||k%100>14)?" минуты":" минут"))(Math.max(1,Math.round(S.el/60))):"несколько минут");
+  g3(x.v,{cut:!i||p.v!==x.v,from:!i||p.v!==x.v?p.i??0:null,ice:x.i??0,u:x.u??1,l:x.l||0,lit:Object.keys(P.e).length/4});scr();
+  app.innerHTML=`<div class="film ${x.v==="black"?"blk":""}"><div style="overflow:hidden;position:relative">${seg(Object.keys(EP).indexOf(id)+1,4,lang==="kk"?"4-тен "+(Object.keys(EP).indexOf(id)+1)+"-бөлім":"Серия "+(Object.keys(EP).indexOf(id)+1)+" из 4")}<button id="vo" ${lang==="kk"?"hidden":""} aria-pressed="${!mute}" style="position:absolute;right:12px;top:12px;font-size:15px">${mute?L("Голос выкл"):L("Голос вкл")}</button>${scene(x.v,p.i??1,p.u??0,x.l)}</div><div class="cap"><div class="t">${x.a?`<p class="ar">${ay(103,x.a).map(w=>w[0]).join(" ")}</p>`:""}<em>${esc(L(x.w||""))}</em><strong ${x.v==="black"?'style="font-size:40px;text-align:center;padding-top:30px"':""}>${esc(t)}</strong></div><div class="two"><button id="sk">${L("Пропустить")}</button><button id="nx">${i<e.x.length-1?L("Дальше"):L("Готово")}</button></div></div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const I=document.querySelector(".ice"),u=x.u??1,k=x.i??0;if(I){I.style.transform=`scale(${.25+k*.75},${.06+k*.94})`;document.querySelector(".pud").style.transform=`scaleX(${1.15-k*.7})`}const y=document.querySelector(".sun");if(y){y.style.transform=`translate(${70+u*190}px,${46+u*92}px)`;document.querySelector(".sky").style.opacity=u}}));
+  clearTimeout(tm);const at=i,min=Math.max(3400,1700+(t.length+(x.a?50:0))*62),t0=Date.now(),nxt=()=>{if(view==="film"&&at===i&&film.d===done)film.n()};
+  if(mute||!t||lang==="kk"){hush();tm=setTimeout(nxt,min)}else talk(t).then(ok=>{if(view!=="film"||at!==i||film.d!==done)return;tm=setTimeout(nxt,ok?(x.v==="black"?1800:900)+(x.a?1500:0):Math.max(600,min-(Date.now()-t0)))})};
+ film.n=()=>{clearTimeout(tm);hush();if(++i<e.x.length)sh();else{const d=film.d;film.d=null;d&&d()}};clearInterval(tm);sh()}
+function end(){view="end";g3("calm",{ice:.3,u:.9,lit:1});const m=mi(S.m);if(!S.fin){S.fin=Date.now();talk("Малое, но каждый день. Возвращайся завтра.");const o=P.m[m.id]||{n:0,lv:0},lv=S.win?Math.min(o.won?o.lv+1:0,4):0;P.m[m.id]={n:o.n+1,lv,won:!!S.win||!!o.won,next:day(GAP[lv])};P.g.push({t:S.fin,v:2,m:m.id,s:Math.round(S.el),h:S.h,b:S.best||0,w:S.win?1:0});save();keep()}
+ const g=P.g.find(x=>x.t===S.fin)||{};app.innerHTML=`<div class="pad"><h1>${S.win?L("Отрывок ваш"):L("Почти. Завтра закрепим")}</h1><p class="s">${esc(name(m))}. ${L("Следующий повтор")}: ${nice(P.m[m.id].next)}.</p><div class="stat"><div><b>${fmt(S.el)}</b><span class="s">${L("в потоке")}</span></div><div><b>${S.best||0}</b><span class="s">${L("лучшая серия подряд")}</span></div><div><b>${S.h}</b><span class="s">${L("подсказок")}</span></div></div><h2>${L("Хочется ещё матч?")}</h2><div class="two">${[L("Да, хочу ещё"),L("Нет, хватит")].map((x,i)=>`<button data-f="${i}" aria-pressed="${g.f===i}" ${g.f===i?'style="background:var(--sand);color:#2a1508"':""}>${x}</button>`).join("")}</div><button class="go full" id="hm">${L("На рынок")}</button><button class="full" id="br">${L("Перерыв 3 минуты")}</button></div>`}
+function rest(){view="rest";g3("sky",{u:.8});document.body.dataset.v="calm";S=null;keep();const e=Date.now()+18e4;app.innerHTML=`<div class="mid"><h1>${L("Встаньте от телефона")}</h1><div id="t">03:00</div><p>${L("Пройдитесь, потяните спину, посмотрите вдаль.")}</p><button class="go" id="hm">${L("К следующему матчу")}</button></div>`;clearInterval(tm);tm=setInterval(()=>{const l=Math.max(0,(e-Date.now())/1e3);if($("t"))$("t").textContent=fmt(Math.ceil(l));if(!l)clearInterval(tm)},500)}
+function home(){view="home";g3("hero",{ice:.85,u:.42,lit:Object.keys(P.e).length/4});setTimeout(scr);clearInterval(tm);clearTimeout(tm);G=null;pick=pick||(M.find(m=>!P.m[m.id])||M[0]).id;if(!P.g.some(x=>x.v===2)&&!home.x)pick="103-1";home.x=1;const m=mi(pick),d=M.filter(x=>P.m[x.id]&&P.m[x.id].next<=day()),ep=Object.keys(EP);
+ app.innerHTML=`<div class="hero">${scene("hero",.85,.35)}</div><div class="pad home"><div class="two lang" role="group" aria-label="Тіл / Язык">${[["kk","Қазақша"],["ru","Русский"]].map(([k,n])=>`<button data-l="${k}" lang="${k}" aria-pressed="${lang===k}">${n}</button>`).join("")}</div><h1>${esc(name(m))}</h1><p>${L("Лёд тает. Собирай слова аята по порядку, читай наизусть и открывай историю.")}</p>
+ ${S&&!S.fin?`<button class="go" id="cont">${L("Продолжить матч")}</button><button class="full" id="play">${L("Начать заново")}</button>`:`<button class="go" id="play">${L("Играть")}</button>`}<button class="full" id="know">${L("Уже знаю, сразу финал")}</button>
+ <h2>${L("Голос")}</h2><p class="s" id="vs" role="status">${lang==="kk"?"Қазақша дауыс әлі жазылмаған. Хикая әзірге жазумен жүреді.":L("Историю и советы рассказывает дедушка.")}</p><button class="full" style="margin-top:0" id="vt" ${lang==="kk"?"hidden":""}>${mute?L("Включить и проверить"):L("Проверить голос")}</button><button class="full" id="g3b" aria-pressed="${!flat}">${flat?L("3D выключено, включить"):L("3D включено, выключить ради батареи")}</button>
+ <h2>${L("История «Продавец льда»")}</h2><div class="list">${ep.map(k=>`<button data-e="${k}" ${P.e[k]?"":"disabled style=opacity:.55"}><span>${esc(L(EP[k].n))}</span><span class="s">${P.e[k]?L("смотреть"):k==="103-9"?L("за всю суру"):lang==="kk"?k.slice(4)+"-аят үшін":"за аят "+k.slice(4)}</span></button>`).join("")}</div><p class="s">${L("Рассказ о продавце приводит ар-Рази в тафсире. Диалог Гостя и Проводника придуман.")}</p>
+ ${d.length?`<h2>${L("Повторить сегодня")}</h2><div class="list">${d.map(x=>`<button data-r="${x.id}"><span>${esc(name(x))}</span><span class="s">${L("финал")}</span></button>`).join("")}</div>`:""}
+ <h2>${L("Другие отрывки")}</h2><div class="list">${M.map(x=>`<button data-m="${x.id}" aria-pressed="${x.id===pick}"><span>${esc(name(x))}</span><span class="s">${x.s===103?L("с историей"):L("без истории")}</span></button>`).join("")}</div>
+ <div class="stat"><div><b>${Object.keys(P.l).length}</b><span class="s">${L("слов встретили")}</span></div><div><b>≈${pct().toFixed(1).replace(".",",")}%</b><span class="s">${L("текста Корана из этих слов")}</span></div><div><b>${P.g.length}</b><span class="s">${L("матчей")}</span></div></div>
+ ${P.g.length?`<button class="full" id="copy">${L("Скопировать мои результаты")}</button>`:""}<p class="s" style="margin-top:14px">${L("Пробная версия. Перевод слов и тексты серий должен проверить устаз.")}</p></div>`}
+app.addEventListener("pointerdown",e=>{const b=e.target.closest(".c");if(b&&G){e.preventDefault();tap(b)}});
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.l){lang=d.l;try{localStorage.setItem("iqro1lang",lang)}catch(x){}document.documentElement.lang=lang;hush();home()}else if(d.c){if(e.detail===0&&G)tap(b)}else if(d.m){pick=d.m;home();scrollTo(0,0)}else if(d.r)begin(d.r,1);else if(d.e)film(d.e,()=>{home()});
+ else if(d.f){const g=P.g.find(x=>x.t===S.fin);if(g){g.f=+d.f;save()}end()}
+ else({play:()=>begin(pick),know:()=>begin(pick,1),cont:()=>count(go),run:()=>{hush();wave(S.st[S.i])},op:()=>say(S.st[S.i],1),ok:()=>said(true),bad:()=>said(false),nx:()=>film.n(),sk(){clearTimeout(tm);hush();const f=film.d;film.d=null;f&&f()},hm(){if(S&&S.fin)S=null;keep();pick=null;home()},br:rest,
+  async vt(){mute=false;put(KEY+"q",0);const o=$("vs");o.textContent=L("Говорю…");const ok=await talk("Малое, но каждый день. Возвращайся завтра.");if($("vs")!==o)return;o.textContent=ok?L("Прозвучало: ")+how+L(". Не слышно? Прибавьте громкость и выключите беззвучный режим."):L("Не получилось включить голос. Проверьте интернет и попробуйте ещё раз.")},
+  g3b(){flat=!flat;put(KEY+"3",flat?0:1);if(flat)no3();else load3();home()},
+  vo(){mute=!mute;put(KEY+"q",mute?1:0);if(mute)hush();b.textContent=mute?L("Голос выкл"):L("Голос вкл")},
+  mu(){mute=!mute;put(KEY+"q",mute?1:0);b.textContent=mute?L("Звук выкл"):L("Звук вкл");b.setAttribute("aria-pressed",mute)},
+  ps(){if(!G)return;G=null;keep();view="ps";app.innerHTML=`<div class="mid"><h1>${L("Пауза")}</h1><p>${L("Лёд не тает.")}</p><button class="go" id="cont">${L("Продолжить")}</button><button class="full" id="hm">${L("Выйти, матч сохранится")}</button></div>`},
+  copy(){const x=P.g.map(g=>`${new Date(g.t).toLocaleString("ru-RU")}; ${name(mi(g.m))}; ${fmt(g.s)}; ${g.v===2?"серия "+g.b:"на боссе "+g.b}; подсказок ${g.h}; ${g.w?"взят":"не взят"}; ещё матч: ${g.f===0?"да":g.f===1?"нет":"—"}`).join("\n");navigator.clipboard.writeText(x).then(()=>b.textContent=L("Скопировано"),()=>b.textContent=L("Не удалось скопировать"))}}[b.id]||(()=>{}))()});
+if(S&&S.fin)S=null;home();load3();
+(async()=>{try{const u=await claude.use("user"),db=await claude.use("db");if(!u||!db)return;const id=await u.id();if(!id)return;const r=db.doc("data/users/"+id+"/state"),x=await r.get();if(x.metadata?.fromCache&&!x.exists)return;if(x.exists)P=merge(P,x.data());ref=r;if(P.g.length||Object.keys(P.l).length)save();if(view==="home")home()}catch(e){}})();
+window.__t={get G3(){return G3},LN,get how(){return how},get G(){return G},get v(){return view},get S(){return S}};
+}

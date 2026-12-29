@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IQRO матч</title>
+<meta name="description" content="Игра, чтобы заучивать и понимать короткие суры. Құран сүрелерін жаттауға арналған ойын.">
+<meta property="og:title" content="IQRO матч">
+<meta property="og:description" content="Игра, чтобы заучивать и понимать короткие суры. Құран сүрелерін жаттауға арналған ойын.">
+<meta name="theme-color" content="#3b2417">
+<meta name="apple-mobile-web-app-title" content="IQRO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b2417'/%3E%3Cpath d='M12 48L15 20 29 15 51 19 53 48Z' fill='%23c9eef7'/%3E%3Cpath d='M37 48L36 22 51 19 53 48Z' fill='%238fcbdc'/%3E%3Cpath d='M15 20L29 15 51 19 36 22Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+@font-face{font-family:"Amiri Quran";src:url(amiri-quran.woff2) format("woff2");font-display:block}
+/* Old market at late afternoon: the ice is the player's time */
+:root{--bg:#3b2417;--deep:#26160d;--sand:#d9a765;--ink:#fff3df;--soft:#dcbf9c;--ice:#c9eef7;--hot:#e4572e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+#app{max-width:640px;margin:auto;min-height:100%}
+h1{font-size:34px;line-height:1.08;margin:0 0 8px}h2{font-size:21px;margin:26px 0 10px}p{margin:0 0 12px}.s{color:var(--soft);font-size:15px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border-radius:10px;padding:10px 16px;background:var(--deep);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--hot);color:#fff;font-weight:700;width:100%;font-size:19px;min-height:58px}.go.d{background:#c8431d}
+.full{width:100%;margin-top:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+a{color:var(--ink)}.ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl}.pad{padding:18px 16px 44px}
+svg{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head><body>
+<canvas id="c3" aria-hidden="true"></canvas><div id="sh"></div>
+<style>
+.hero{height:min(46vh,380px);overflow:hidden}.hero svg{height:100%}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:start;margin-bottom:8px;align-items:center}.list [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sand)}
+.lang{margin-bottom:18px}.lang [aria-pressed=true]{background:var(--sand);color:#2a1508;font-weight:700}
+[hidden]{display:none!important}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.stat b{display:block;font-size:27px;line-height:1.1}
+.play{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 23% auto minmax(0,1fr);overflow:hidden;user-select:none;-webkit-user-select:none;transition:background .6s}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}.hud b{font-size:22px;font-variant-numeric:tabular-nums}.hud button{padding:6px 14px;min-height:44px}
+.icebox{position:relative}.icebox svg{height:100%}
+#cb{position:absolute;right:16px;top:8px;font-size:40px;font-weight:700;line-height:1}#cb small{display:block;font-size:14px;font-weight:500}
+#cb.p{animation:p .25s}@keyframes p{40%{transform:scale(1.35)}}
+#ask{padding:6px 14px 8px;text-align:center;min-height:98px}#ask strong{font-size:24px;display:block;line-height:1.2}
+#got{font-size:23px;line-height:2;min-height:46px;color:var(--ice)}
+#fld{position:relative;margin:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.c{position:absolute;width:calc(50% - 10px);height:calc(33.3% - 12px);max-height:104px;background:#f3dfbd;color:#2a1508;font-size:29px;line-height:1.7;padding:0 6px;border-radius:12px;box-shadow:0 5px 0 #a9743b;animation:in .22s}
+@keyframes in{from{opacity:0}}.c:active{box-shadow:0 1px 0 #a9743b}.c.no{background:#e98a6c}.c.glow{background:#fff;box-shadow:0 0 0 5px var(--ice),0 5px 0 5px #6fb9cc}
+.mid{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:18px 16px}
+.text{background:#f3dfbd;color:#2a1508;border-radius:14px;padding:14px 10px;margin:14px 0;direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.w{display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:2;padding:0 5px}.w small{font:14px/1.25 "Golos Text",sans-serif;direction:ltr;color:#714a2a;max-width:120px;text-align:center;padding-bottom:6px}
+.num{align-self:center;font:700 14px "Golos Text";border:2px solid #a9743b;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+#cnt{font-size:120px;font-weight:700;text-align:center;line-height:1}
+.film{height:100vh;height:100dvh;background:#000;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.film svg{height:100%}.cap{min-height:236px;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));background:#120a05;display:flex;flex-direction:column}
+.cap .t{flex:1}.cap .t strong{font-size:23px;line-height:1.28;font-weight:500;display:block}.cap .ar{font-size:27px;line-height:2;text-align:center;color:var(--ice);margin:0}.cap em{font-style:normal;color:var(--sand);font-size:15px}
+.ice{transition:transform 3.6s linear}.sun{transition:transform 3.6s linear}.pud{transition:transform 3.6s linear}.sky{transition:opacity 3.6s linear}
+.fast .ice,.fast .pud{transition-duration:.18s}
+.dr{animation:dr 1.6s infinite linear}@keyframes dr{from{transform:translateY(0);opacity:1}to{transform:translateY(34px);opacity:0}}
+.wk{animation:wk 16s infinite linear}@keyframes wk{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
+/* 3D scene sits behind everything; .g3 is set once it draws */
+#c3,#sh{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .7s}
+html{background:var(--bg)}.g3{background:none}.g3 #c3{opacity:1}#sh{background:#170c06}.g3[data-v=calm] #sh{opacity:.68}
+.g3 .hero{height:min(60vh,560px)}.g3 .hero svg,.g3 .film svg,.g3 .icebox svg{visibility:hidden}
+.g3 .home{position:relative;background:var(--bg)}.g3 .home::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.g3 .play{background:linear-gradient(rgba(18,9,4,.55),transparent 13%,transparent 24%,rgba(23,12,6,.84) 35%)!important}
+.g3 .film{background:none}.g3 .film.blk{background:#000}.g3 .film .cap{background:linear-gradient(transparent,rgba(13,7,4,.86) 22%,#0d0704);padding-top:44px}
+.g3 .mid{text-shadow:0 1px 8px rgba(0,0,0,.5)}.g3 .mid .text,.g3 .go{text-shadow:none}
+.seg{position:absolute;left:14px;top:4px;font-weight:700;font-size:15px;display:flex;gap:5px;align-items:center;text-shadow:0 1px 6px #000}.seg i{width:22px;height:5px;border-radius:3px;background:#fff8}.seg i.on{background:#ffc94d}.film .seg{top:22px}
+#t{font-size:76px;font-weight:700;text-align:center}
+</style>
+<div id="app"></div>
+<script src="data.js"></script>
+<script src="app.js"></script></body></html>
