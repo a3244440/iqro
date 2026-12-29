@@ -58,7 +58,7 @@ svg{display:block;width:100%}
 /* 3D scene sits behind everything; .g3 is set once it draws */
 #c3,#sh{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .7s}
 html{background:var(--bg)}body{background:none}
-#ph{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;visibility:hidden}[data-v=hero] #ph{visibility:visible}
+#ph{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;visibility:hidden}[data-v=hero] #ph,[data-v=wide] #ph,[data-v=lamp] #ph{visibility:visible}
 .g3{background:none}.g3 #c3{opacity:1}#sh{background:#170c06}.g3[data-v=calm] #sh{opacity:.68}
 .hero{height:min(60vh,560px)}.hero svg,.g3 .film svg,.g3 .icebox svg{visibility:hidden}
 .home{position:relative;background:var(--bg)}.home::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
