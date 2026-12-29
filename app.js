@@ -34,7 +34,127 @@ const EP={"103-1":{n:"Серия 1. Что он продаёт?",x:[
  {v:"two",i:.04,u:1,w:"Проводник",t:"А твой?"},
  {v:"ice",i:.03,u:1,w:"",t:"Этот матч забрал часть твоего времени: %T. Ты обменял её на суру."},
  {v:"ice",i:.02,u:1,w:"",t:"На что уйдёт остальное сегодня?"},
+ {v:"black",w:"",t:"Подумай."}]},
+"102-2":{n:"Серия 1. Человек, который считал",x:[
+ {v:"wide",p:'coins',c:.1,u:.1,w:"Старый рынок",t:"Сегодня на прилавке нет льда. Сегодня здесь считают монеты."},
+ {v:"ice",p:'coins',c:.25,u:.15,w:"Гость",t:"Была одна. Теперь целая горсть."},
+ {v:"ice",p:'coins',c:.6,u:.3,w:"Проводник",t:"И будет больше. А ему всё мало."},
+ {v:"wide",p:'coins',c:.8,u:.45,a:1,w:"",t:"Вас увлекла страсть к приумножению."},
+ {v:"ice",p:'coins',c:1,u:.6,w:"Гость",t:"И когда он остановится?"},
+ {v:"sky",p:'coins',c:1,u:.9,a:2,w:"",t:"Пока вы не посетили могилы."},
+ {v:"two",p:'coins',c:1,u:.95,w:"Из тафсира",t:"Сказано «посетили». Посетитель не остаётся навсегда: после могилы будет воскрешение."}]},
+"102-4":{n:"Серия 2. Что из этого твоё?",x:[
+ {v:"ice",p:'coins',c:1,u:.3,w:"Гость",t:"Всё это его. Он сам говорит: моё."},
+ {v:"two",p:'coins',c:1,u:.35,w:"Хадис. Муслим, 2958",t:"Пророк ﷺ читал эту суру и говорил о человеке, который повторяет: моё богатство, моё богатство."},
+ {v:"ice",p:'coins',c:.7,u:.45,w:"Проводник",t:"Твоё то, что ты съел."},
+ {v:"ice",p:'coins',c:.4,u:.55,w:"Проводник",t:"То, что ты износил."},
+ {v:"ice",p:'coins',c:.15,u:.65,w:"Проводник",t:"И то, что отдал ради Аллаха. Оно ушло вперёд и ждёт тебя."},
+ {v:"two",p:'coins',c:.15,u:.75,w:"Гость",t:"А остальное?"},
+ {v:"wide",p:'coins',c:.15,u:.9,w:"Проводник",t:"Остальное он оставит людям."},
+ {v:"sky",p:'coins',c:.15,u:.95,a:4,w:"",t:"И снова нет! Скоро вы узнаете."}]},
+"102-7":{n:"Серия 3. Знать и увидеть",x:[
+ {v:"two",p:'none',u:.6,w:"Гость",t:"Но я ведь и так знаю, что уйду отсюда."},
+ {v:"two",p:'none',u:.7,w:"Проводник",t:"Знаешь. Тебе сказали, что за углом горит огонь. Это знание."},
+ {v:"lamp",l:4,u:.9,w:"Проводник",t:"А теперь ты видишь его сам."},
+ {v:"lamp",l:4,u:1,a:5,w:"",t:"Нет же! Если бы вы знали знанием достоверным."},
+ {v:"lamp",l:4,u:1,a:7,w:"",t:"Потом вы увидите его оком достоверности."},
+ {v:"two",p:'none',u:1,w:"Проводник",t:"Кто знает так, будто видит, тот и считает иначе."}]},
+"102-8":{n:"Финал. Глоток воды",x:[
+ {v:"ice",p:'cup',c:1,u:.1,w:"Гость",t:"Жарко. Дай мне воды."},
+ {v:"ice",p:'cup',c:.45,u:.15,w:"Проводник",t:"Прохладная?"},
+ {v:"two",p:'cup',c:.45,u:.2,w:"Гость",t:"Как хорошо."},
+ {v:"wide",p:'cup',c:.45,u:.45,a:8,w:"",t:"Потом в тот день вас непременно спросят о благах."},
+ {v:"ice",p:'cup',c:.45,u:.6,w:"Хадис. Ат-Тирмизи, 3358",t:"Первым спросят о здоровом теле и о прохладной воде."},
+ {v:"two",p:'cup',c:.3,u:.75,w:"Гость",t:"О воде? Я думал, о золоте."},
+ {v:"ice",p:'cup',c:.12,u:.9,w:"",t:"За какой глоток ты сегодня ещё не поблагодарил?"},
+ {v:"black",w:"",t:"Подумай."}]},
+"99-2":{n:"Серия 1. Земля дрогнула",x:[
+ {v:"wide",p:'steps',c:0,u:.2,w:"Старый рынок",t:"Тихий день. Земля держит всех: и прилавок, и купца, и тебя."},
+ {v:"two",p:'steps',u:.25,w:"Гость",t:"Она же никуда не денется."},
+ {v:"wide",p:'steps',u:.5,q:1,a:1,w:"",t:"Когда земля сотрясётся своим сотрясением."},
+ {v:"ground",p:'steps',u:.7,q:1,a:2,w:"",t:"И извергнет земля свою ношу."},
+ {v:"two",p:'steps',u:.8,w:"Гость",t:"Что с ней?"},
+ {v:"sky",p:'steps',u:.9,w:"Проводник",t:"Этот вопрос есть в суре. Его задаст человек."}]},
+"99-5":{n:"Серия 2. Следы",x:[
+ {v:"ground",p:'steps',c:.35,u:.35,w:"Гость",t:"Смотри, следы. Кто-то здесь прошёл."},
+ {v:"ground",p:'steps',c:.7,u:.45,w:"Проводник",t:"Ветер их сотрёт. А земля запомнит."},
+ {v:"wide",p:'steps',c:1,u:.6,a:4,w:"",t:"В тот день она расскажет свои вести."},
+ {v:"sky",p:'steps',c:1,u:.7,a:5,w:"",t:"Потому что твой Господь внушит ей."},
+ {v:"two",p:'steps',c:1,u:.8,w:"Гость",t:"Значит, и этот рынок расскажет?"},
+ {v:"ground",p:'steps',c:1,u:.9,w:"Проводник",t:"И рынок. И твоя дорога домой."}]},
+"99-7":{n:"Серия 3. Половина финика",x:[
+ {v:"ice",p:'scales',c:.5,u:.2,w:"Гость",t:"Весы. Что он на них взвешивает?"},
+ {v:"ice",p:'scales',c:.62,u:.25,w:"Проводник",t:"Пылинку."},
+ {v:"two",p:'scales',c:.62,u:.3,w:"Гость",t:"Пылинка ничего не весит."},
+ {v:"ice",p:'scales',c:1,u:.5,a:7,w:"",t:"Кто сделал добра весом с пылинку, увидит его."},
+ {v:"ice",p:'scales',c:1,u:.65,w:"Хадис. Аль-Бухари, 1417",t:"Пророк ﷺ учил: берегитесь огня хотя бы половиной финика."},
+ {v:"wide",p:'scales',c:1,u:.8,w:"Проводник",t:"Не жди, пока сможешь отдать много. Отдай половину финика."}]},
+"99-8":{n:"Финал. Другая чаша",x:[
+ {v:"ice",p:'scales',c:.5,u:.4,w:"Гость",t:"А другая чаша?"},
+ {v:"ice",p:'scales',c:0,u:.6,a:8,w:"",t:"Кто сделал зла весом с пылинку, увидит его."},
+ {v:"two",p:'scales',c:0,u:.7,w:"Гость",t:"Но это же мелочь."},
+ {v:"ice",p:'scales',c:.2,u:.8,w:"Проводник",t:"На этих весах видно и мелочь."},
+ {v:"ice",p:'scales',c:.5,u:.95,w:"",t:"Какую пылинку ты положишь сегодня?"},
+ {v:"black",w:"",t:"Подумай."}]},
+"104-1":{n:"Серия 1. За спиной",x:[
+ {v:"two",p:'chest',c:0,u:.2,w:"Гость",t:"Видишь того торговца? Смешно он ходит."},
+ {v:"two",p:'chest',c:0,u:.25,w:"Проводник",t:"Скажи ему это в лицо."},
+ {v:"two",p:'chest',c:0,u:.3,w:"Гость",t:"Зачем? Он обидится."},
+ {v:"wide",p:'chest',c:0,u:.45,w:"Хадис. Муслим, 2589",t:"Сказать о брате то, что ему неприятно, и есть злословие."},
+ {v:"two",p:'chest',c:0,u:.55,w:"Гость",t:"Но я сказал правду!"},
+ {v:"two",p:'chest',c:0,u:.65,w:"Проводник",t:"Если правда, это злословие. Если неправда, это клевета."},
+ {v:"sky",p:'chest',c:0,u:.85,a:1,w:"",t:"Горе каждому хулителю и насмешнику."}]},
+"104-4":{n:"Серия 2. Сундук",x:[
+ {v:"ice",p:'chest',c:1,u:.3,a:2,w:"",t:"Он собрал богатство и пересчитывал его."},
+ {v:"two",p:'chest',c:1,u:.4,w:"Гость",t:"Зачем столько раз?"},
+ {v:"ice",p:'chest',c:.6,u:.5,w:"Проводник",t:"Пока считает, ему спокойно."},
+ {v:"wide",p:'chest',c:.6,u:.65,a:3,w:"",t:"Он думает, что богатство увековечит его."},
+ {v:"ice",p:'chest',c:0,u:.8,w:"Проводник",t:"Сундук переживёт хозяина."},
+ {v:"lamp",l:1,u:1,a:4,w:"",t:"Нет же! Его непременно ввергнут в Сокрушающий огонь."}]},
+"104-7":{n:"Серия 3. До самого сердца",x:[
+ {v:"lamp",l:2,u:1,a:6,w:"",t:"Огонь Аллаха, разожжённый."},
+ {v:"lamp",l:4,u:1,a:7,w:"",t:"Он поднимется до сердец."},
+ {v:"two",p:'none',u:.95,w:"Гость",t:"Почему именно до сердец?"},
+ {v:"two",p:'none',u:.95,w:"Проводник",t:"Подумай, где начиналась насмешка."},
+ {v:"two",p:'none',u:.95,w:"Гость",t:"Не на языке?"},
+ {v:"sky",p:'none',u:.9,w:"Проводник",t:"Язык только повторил. Сначала сердце решило, что оно лучше."}]},
+"104-9":{n:"Финал. Пока крышка открыта",x:[
+ {v:"ice",p:'chest',c:0,u:.8,a:8,w:"",t:"Он сомкнётся над ними."},
+ {v:"two",p:'chest',c:0,u:.8,w:"Гость",t:"Закрыто. Уже ничего не вернуть."},
+ {v:"ice",p:'chest',c:1,u:.6,w:"Проводник",t:"А твой день ещё открыт."},
+ {v:"wide",p:'chest',c:1,u:.5,w:"Хадис. Аль-Бухари, 6477",t:"Человек говорит слово, не подумав, и падает из-за него в огонь."},
+ {v:"two",p:'chest',c:1,u:.45,w:"Проводник",t:"Значит, одно слово стоит того, чтобы его удержать."},
+ {v:"ice",p:'chest',c:1,u:.4,w:"",t:"О ком ты сегодня промолчишь?"},
+ {v:"black",w:"",t:"Подумай."}]},
+"93-3":{n:"Серия 1. Тихая ночь",x:[
+ {v:"wide",p:'none',u:1,k:1,w:"Ночь. Старый рынок",t:"Рынок опустел. Не слышно ни одного голоса."},
+ {v:"two",p:'none',u:1,k:1,w:"Гость",t:"Так тихо, будто о тебе забыли."},
+ {v:"sky",p:'none',u:1,k:1,w:"Хадис. Аль-Бухари, 4950",t:"Пророк ﷺ заболел и две или три ночи не вставал на молитву. Одна женщина сказала, что он оставлен."},
+ {v:"sky",p:'none',u:.5,k:.4,a:1,w:"",t:"Тогда пришли слова: клянусь утренним светом."},
+ {v:"wide",p:'none',u:.35,k:0,a:3,w:"",t:"Не покинул тебя твой Господь и не возненавидел."}]},
+"93-5":{n:"Серия 2. Сначала свет",x:[
+ {v:"sky",p:'none',u:.3,k:.25,w:"Гость",t:"Ночь закончилась."},
+ {v:"two",p:'none',u:.25,k:.1,w:"Проводник",t:"Ночь и не бывает навсегда."},
+ {v:"wide",p:'none',u:.2,k:0,a:4,w:"",t:"Последующее для тебя лучше, чем первое."},
+ {v:"sky",p:'none',u:.15,k:0,a:5,w:"",t:"И скоро твой Господь одарит тебя, и ты будешь доволен."},
+ {v:"two",p:'none',u:.15,k:0,w:"Гость",t:"А если у меня сейчас темно?"},
+ {v:"wide",p:'none',u:.1,k:0,w:"Проводник",t:"Вспомни порядок в этой суре: свет, ночь, а потом обещание."}]},
+"93-8":{n:"Серия 3. Откуда тебя вывели",x:[
+ {v:"lamp",l:1,u:1,k:.4,a:6,w:"Первый огонь",t:"Он нашёл тебя сиротой и дал приют."},
+ {v:"lamp",l:2,u:1,k:.3,a:7,w:"Второй огонь",t:"Нашёл ищущим дорогу и повёл."},
+ {v:"lamp",l:3,u:1,k:.2,a:8,w:"Третий огонь",t:"Нашёл в нужде и дал достаток."},
+ {v:"two",p:'none',u:.9,k:0,w:"Гость",t:"Три напоминания подряд."},
+ {v:"two",p:'none',u:.9,k:0,w:"Проводник",t:"Когда тяжело, вспомни, откуда Он уже вывел тебя."}]},
+"93-11":{n:"Финал. Передай огонь",x:[
+ {v:"two",p:'none',u:.9,k:.2,w:"Гость",t:"И что мне делать с тем, что мне дали?"},
+ {v:"lamp",l:1,u:1,k:.3,a:9,w:"",t:"Сироту не притесняй."},
+ {v:"lamp",l:2,u:1,k:.3,w:"Хадис. Аль-Бухари, 5304",t:"Кто заботится о сироте, будет в Раю рядом с Пророком ﷺ, как два соседних пальца."},
+ {v:"lamp",l:3,u:1,k:.2,a:10,w:"",t:"Просящего не гони."},
+ {v:"lamp",l:4,u:1,k:.1,a:11,w:"",t:"И рассказывай о милости твоего Господа."},
+ {v:"wide",p:'none',u:.3,k:0,w:"Проводник",t:"Тебе дали приют, дорогу и достаток. Теперь передай дальше."},
+ {v:"sky",p:'none',u:.2,k:0,w:"",t:"Кому ты сегодня передашь этот огонь?"},
  {v:"black",w:"",t:"Подумай."}]}};
+const SN={103:"Продавец льда",102:"Монеты и глоток воды",99:"Земля помнит",104:"Закрытый сундук",93:"Утро после ночи"},eps=s=>Object.keys(EP).filter(k=>k.startsWith(s+"-")),opened=s=>eps(s).filter(k=>P.e[k]).length;
 const GAP=[1,3,7,14,30],KEY="iqro1",app=document.getElementById("app"),$=i=>document.getElementById(i);
 const day=(d=0)=>{const x=new Date();x.setDate(x.getDate()+d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,0)+"-"+String(x.getDate()).padStart(2,0)};
 const nice=s=>{const[y,m,d]=s.split("-");return new Date(y,m-1,d).toLocaleDateString(lang==="kk"?"kk-KZ":"ru-RU",{day:"numeric",month:"long"})};
@@ -54,7 +174,7 @@ function knock(f,d=.07,v=.25){if(mute)return;try{ac=ac||new (window.AudioContext
 const buzz=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 /* ---------- 3D ---------- */
 let G3=null,lastShot=["hero",{}],flat=load(KEY+"3")===0;
-const g3=(v,o={})=>{lastShot=[v,o];document.body.dataset.v=v;G3&&G3.shot(v,o)};
+const g3=(v,o={})=>{o={pr:"ice",q:0,nt:0,...o};lastShot=[v,o];document.body.dataset.v=v;G3&&G3.shot(v,o)};
 const lit=()=>{if(!S||!S.st)return 0;const e=S.st.filter(x=>x.k==="ep").length||1;return S.st.slice(0,S.i).filter(x=>x.k==="ep").length/e};
 const no3=()=>{document.body.classList.remove("g3");try{G3&&G3.stop()}catch(e){}G3=null};
 async function load3(){if(flat||G3)return;try{const m=await import("./scene3d.js");if(flat||G3)return;const old=$("c3"),c=old.cloneNode();old.replaceWith(c);const g=m.start(c,()=>{no3();flat=true},TW);g.onready=()=>{G3=g;document.body.classList.add("g3");g.onstone=()=>{knock(70+Math.random()*70,.22,.35);buzz(10)};if(HT)g.heart(...HT);g.shot(...lastShot);scr()};}catch(e){no3()}}
@@ -81,7 +201,11 @@ const turban='<path d="M-18-16C-20-36 20-36 18-16C8-22-8-22-18-16Z" fill="#efe0c
 const hood='<path d="M-19 4C-24-36 24-36 19 4C10-2-10-2-19 4Z" fill="#6d4427"/>',hair='<path d="M-16-10C-20-36 20-36 16-10C8-4-8-4-16-10Z" fill="#2a1a12"/>';
 const iceG=(k)=>`<g><ellipse class="pud" cx="0" cy="3" rx="64" ry="7" fill="#9fd6e4" opacity=".75" style="transform:scaleX(${1.15-k*.7})"/><g class="ice" style="transform:scale(${.25+k*.75},${.06+k*.94})"><path d="M-46 0L-42-66L-8-74L44-68L48 0Z" fill="#c9eef7"/><path d="M12 0L10-71L44-68L48 0Z" fill="#8fcbdc"/><path d="M-42-66L-8-74L44-68L10-62Z" fill="#f4fdff"/><path d="M-32-12L-24-50M-14-20L-10-44" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g></g>`;
 const VB={hero:"0 0 360 330",wide:"0 -60 360 400",two:"-15 120 210 192",ice:"168 150 170 156",sky:"0 0 360 200",lamp:"60 90 250 230",black:"0 0 1 1"};
-function scene(v,k=1,u=.2,l=0){if(v==="black")return `<svg viewBox="0 0 1 1"></svg>`;const n=u>.95;
+const prop=(p,c=1)=>p==="coins"?Array.from({length:Math.max(1,Math.round(c*28))},(_,i)=>`<ellipse cx="${(i%7)*13-39}" cy="${-3-Math.floor(i/7)*6}" rx="9" ry="4" fill="#f2c14e" stroke="#9a6a1c"/>`).join("")
+ :p==="cup"?`<path d="M-20-46H20L14 0H-14Z" fill="#c9793f"/><ellipse cy="-46" rx="20" ry="6" fill="#7c3f1d"/><ellipse cy="${-46+(1-c)*8}" rx="${17-(1-c)*3}" ry="4.5" fill="#8fd4e6"/>`
+ :p==="scales"?`<path d="M-3 0V-70H3V0ZM-22 0H22V-5H-22Z" fill="#b98a3a"/><g transform="translate(0 -68) rotate(${(c-.5)*24})"><path d="M-46-2H46V2H-46Z" fill="#d9a94e"/><path d="M-46 0L-58 30H-34ZM46 0L34 30H58Z" fill="none" stroke="#d9a94e" stroke-width="2"/><path d="M-60 30H-32Q-46 44-60 30ZM32 30H60Q46 44 32 30Z" fill="#c9973f"/><circle cx="-46" cy="27" r="4" fill="#3b2f2a"/><ellipse cx="46" cy="26" rx="7" ry="4" fill="#8a4a1e"/></g>`
+ :p==="chest"?`<path d="M-42-30H42V0H-42Z" fill="#7a4526"/>${c>.3?'<path d="M-36-30Q0-52 36-30Z" fill="#f2c14e"/><path d="M-42-34L-38-66H46L42-34Z" fill="#5b321a"/>':'<path d="M-42-30Q-42-50-24-50H24Q42-50 42-30Z" fill="#8f5530"/>'}<path d="M-5-34H5V-20H-5Z" fill="#e0b04a"/>`:"";
+function scene(v,k=1,u=.2,l=0,p="ice",c=1){if(v==="ground")v="wide";if(v==="black")return `<svg viewBox="0 0 1 1"></svg>`;const n=u>.95;
  return `<svg viewBox="${VB[v]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7b572"/><stop offset="1" stop-color="#f3d6a0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a2030"/><stop offset="1" stop-color="#c4562f"/></linearGradient></defs>
  <rect x="-200" y="-200" width="800" height="700" fill="url(#g1)"/><rect class="sky" x="-200" y="-200" width="800" height="700" fill="url(#g2)" opacity="${u}"/>
  <g class="sun" style="transform:translate(${70+u*190}px,${46+u*92}px)"><circle r="30" fill="#ffe9b0" opacity=".35"/><circle r="20" fill="#fff0c4"/></g>
@@ -91,7 +215,7 @@ function scene(v,k=1,u=.2,l=0){if(v==="black")return `<svg viewBox="0 0 1 1"></s
  <rect x="-200" y="236" width="800" height="300" fill="${n?"#5b3822":"#cf9d62"}"/><path d="M-200 262Q80 246 360 270T600 262V500H-200Z" fill="${n?"#4a2c1a":"#bd8850"}"/>
  ${v==="lamp"?[0,1,2,3].map(i=>`<g transform="translate(${122+i*42} 212)">${i<l?'<circle cy="-14" r="25" fill="#ffd77a" opacity=".28"/><path d="M0-34C14-18 11-4 0-2C-11-4-14-18 0-34Z" fill="#ffcf5c"/><path d="M0-22C6-14 5-5 0-4C-5-5-6-14 0-22Z" fill="#fff6d8"/>':""}<path d="M-17 2C-14 20 14 20 17 2Z" fill="#a9572c"/><path d="M4 2H17C14 16 8 16 2 15Z" fill="#7c3c1c"/><rect x="-6" y="14" width="12" height="60" fill="#5b341d"/></g>`).join("")
  :`<path d="M176 148H336L326 176H186Z" fill="#a8412a"/><path d="M196 148H220L216 176H200ZM246 148H270L268 176H246ZM296 148H318L310 176H294Z" fill="#e9d2a6"/><path d="M190 172V290M322 172V290" stroke="#5b341d" stroke-width="6"/>
- ${man(302,196,.68,"#e3cfa9",turban)}<g transform="translate(244 252)">${iceG(k)}<path class="dr" d="M-30 6q4 8 0 10q-4-2 0-10" fill="#c9eef7"/><path class="dr" style="animation-delay:.7s" d="M22 6q4 8 0 10q-4-2 0-10" fill="#c9eef7"/></g><path d="M176 254H314V266H176Z" fill="#7a4a28"/><path d="M176 266H314V272H176Z" fill="#4e2c16"/><path d="M190 270V300M302 270V300" stroke="#4e2c16" stroke-width="8"/>
+ ${man(302,196,.68,"#e3cfa9",turban)}<g transform="translate(244 252)">${p!=="ice"?prop(p,c)+"<!--":iceG(k)}<path class="dr" d="M-30 6q4 8 0 10q-4-2 0-10" fill="#c9eef7"/><path class="dr" style="animation-delay:.7s" d="M22 6q4 8 0 10q-4-2 0-10" fill="#c9eef7"/>${p!=="ice"?"-->":""}</g><path d="M176 254H314V266H176Z" fill="#7a4a28"/><path d="M176 266H314V272H176Z" fill="#4e2c16"/><path d="M190 270V300M302 270V300" stroke="#4e2c16" stroke-width="8"/>
  ${man(62,206,.82,"#b9602f",hair)}${man(112,202,.86,"#7a4d2e",hood)}`}</svg>`}
 /* ---------- intention, time, paper ---------- */
 /* Meanings of hadith are our own short retellings; numbers and grades were checked on sunnah.com, 22950 in Musnad Ahmad */
@@ -141,11 +265,11 @@ function heartView(fall,done,off=freed().filter(x=>!fall.includes(x))){view="hea
 const R=(s,f,t)=>{const r=[];for(let a=f;a<=t;a++)ay(s,a).forEach((w,i)=>r.push([a,i]));return r};
 function plan(m){const st=[];for(let a=m.f;a<=m.t;a++){const r=R(m.s,a,a),ch=r.length>5?[r.slice(0,Math.ceil(r.length/2)),r.slice(Math.ceil(r.length/2))]:[r];
   ch.forEach(c=>{st.push({k:"g",l:1,r:c});if(c.length>1)st.push({k:"g",l:2,r:c})});st.push({k:"g",l:3,r});st.push({k:"say",f:a,t:a});st.push({k:"ep",a})}
- st.push({k:"g",l:3,r:R(m.s,1,m.t),fin:1},{k:"say",f:1,t:m.t,fin:1});if(EP[m.s+"-9"]&&m.t===Q[m.s].a.length)st.push({k:"ep",a:9});return st}
+ st.push({k:"g",l:3,r:R(m.s,1,m.t),fin:1},{k:"say",f:1,t:m.t,fin:1});if(m.s===103)st.push({k:"ep",a:9,z:1});return st}
 function begin(id,only){S={m:id,i:0,st:only?plan(mi(id)).filter(x=>x.fin):plan(mi(id)),el:0,h:0,best:0,T:6};keep();count(go)}
 function count(cb){view="cnt";let n=3;const f=()=>{g3("calm",{ice:1,u:.2,lit:0});app.innerHTML=`<div class="mid"><p style="text-align:center">${["",L("Начали"),L("Только это"),L("Уберите всё лишнее")][n]||""}</p><div id="cnt">${n}</div>${P.n?`<p class="s" style="text-align:center;margin-top:22px">${esc(P.n.w.length?L(WHY.find(x=>x[0]===P.n.w[0])?.[1]||""):P.n.own||L("Ради Аллаха"))}</p>`:""}</div>`;knock(260+(3-n)*60)};f();clearInterval(tm);tm=setInterval(()=>{if(--n>0)f();else{clearInterval(tm);cb()}},800)}
 function step(){S.i++;keep();go()}
-function go(){hush();clearInterval(tm);clearTimeout(tm);G=null;scrollTo(0,0);const s=S.st[S.i];if(!s)return end();if(s.k==="g")return s.l===1?look(s):wave(s);if(s.k==="say")return say(s);film(mi(S.m).s+"-"+s.a,step,ay(mi(S.m).s,s.a>8?1:s.a),s.a)}
+function go(){hush();clearInterval(tm);clearTimeout(tm);G=null;scrollTo(0,0);const s=S.st[S.i];if(!s)return end();if(s.k==="g")return s.l===1?look(s):wave(s);if(s.k==="say")return say(s);film(mi(S.m).s+"-"+s.a,step,null,s.a)}
 const line=(r,g)=>{const s=mi(S.m).s;return `<div class="text">${r.map(([a,i])=>{const w=ay(s,a)[i];return `<span class="w ar">${w[0]}${g?`<small>${esc(gl(w))}</small>`:""}</span>${i===ay(s,a).length-1?`<span class="num">${a}</span>`:""}`}).join("")}</div>`};
 const day3=()=>S&&S.st?.12+.75*S.i/S.st.length:.35;
 function look(s){view="look";g3("calm",{ice:1,u:day3(),lit:lit()});app.innerHTML=`<div class="mid">${top2(0,"Выйти")}<h1>${L("Прочитай вслух и запомни")}</h1>${line(s.r,1)}<p class="s">${L("Потом слова разбегутся по рынку. Собирай их по порядку, пока лёд не растаял.")}</p><button class="go" id="pen">${L("Сначала выписать на листок")}</button><button class="full" id="run">${L("Сразу собирать")}</button><p class="s" style="margin-top:14px"><a href="https://quran.com/${mi(S.m).s}/${s.r[0][0]}" target="_blank" rel="noopener">${L("Послушать чтеца на quran.com")}</a></p></div>`}
@@ -153,7 +277,7 @@ function look(s){view="look";g3("calm",{ice:1,u:day3(),lit:lit()});app.innerHTML
 function wave(s){view="play";const sr=mi(S.m).s,q=s.r.map(([a,i])=>ay(sr,a)[i]),has=new Set(q.map(w=>w[0]));
  let dec=Q[sr].a.flat().filter(w=>!has.has(w[0]));if(dec.length<2)dec=Object.values(Q).flatMap(x=>x.a.flat()).filter(w=>!has.has(w[0]));const dn=s.l===3||q.length<3?2:0;
  G={s,q,p:0,ice:100,co:S.co||0,cards:{},free:shuf([0,1,2,3,4,5]),dec:shuf(dec).slice(0,dn),t0:0,bad:0,last:performance.now(),at:performance.now(),pause:0};
- const eps=S.st.filter(x=>x.k==="ep"&&x.a<9).length,ep0=S.st.slice(0,S.i).filter(x=>x.k==="ep"&&x.a<9).length;g3("play",{ice:1,from:1,u:day3(),lit:lit()});
+ const eps=S.st.filter(x=>x.k==="ep"&&!x.z).length,ep0=S.st.slice(0,S.i).filter(x=>x.k==="ep"&&!x.z).length;g3("play",{ice:1,from:1,u:day3(),lit:lit()});
  app.innerHTML=`<div class="play fast" id="pl"><div class="hud"><button id="ps">${L("Пауза")}</button><b id="ck">${fmt(S.el)}</b><button id="mu" aria-pressed="${mute}">${mute?L("Звук выкл"):L("Звук вкл")}</button></div><div class="icebox"><svg viewBox="-150 -86 300 104" role="img" aria-label="${L("Лёд: ваш запас времени")}">${iceG(1)}<path d="M-90 8H90V16H-90Z" fill="#7a4a28"/></svg>${seg(ep0+1,eps+1,s.fin?L("Финал"):L("Аят")+" "+s.r[0][0])}<div id="cb"></div></div><div id="ask"><span class="s" id="as"></span><strong id="aw"></strong><div id="got" class="ar"></div></div><div id="fld"></div></div>`;
  deal();ask();cancelAnimationFrame(tm);requestAnimationFrame(tick)}
 function deal(){const g=G,want={};for(let i=g.p;i<Math.min(g.p+6-g.dec.length,g.q.length);i++)want["s"+i]=g.q[i];g.dec.forEach((w,i)=>want["d"+i]=w);
@@ -176,10 +300,10 @@ function tap(b){const g=G,k=b.dataset.c,c=g.cards[k];if(!c||g.pause||g.p>=g.q.le
 function say(s,open){view="say";g3("calm",{ice:1,u:day3(),lit:lit()});if(open)hush();else if(!s.n)talk("Теперь не спеши. Читай так, чтобы услышало сердце.");const m=mi(S.m);app.innerHTML=`<div class="mid">${top2(0,"Выйти")}<h1>${open?L("Сравни с тем, что прочитал"):L("Лёд замер. Прочитай наизусть")}</h1>${open?line(R(m.s,s.f,s.t)):`<p>${lang==="kk"?(s.f===s.t?s.f+"-аят":s.f+"–"+s.t+"-аяттар"):s.f===s.t?"Аят "+s.f:"Аяты "+s.f+"–"+s.t}${L(", вслух, не торопясь. Здесь скорость не важна.")}</p>`}${open?`<div class="two"><button id="bad">${L("Была ошибка")}</button><button class="go" id="ok" style="min-height:48px;font-size:17px">${L("Без ошибок")}</button></div>`:`<button class="go" id="op">${L("Прочитал, проверить")}</button>`}</div>`}
 function said(ok){const s=S.st[S.i],m=mi(S.m);if(s.fin)S.win=ok;else if(!ok&&(s.n||0)<2)S.st.splice(S.i+1,0,{k:"g",l:1,r:R(m.s,s.f,s.t).slice(0,99)},{...s,n:(s.n||0)+1});step()}
 /* ---------- story ---------- */
-function film(id,done,words,a){view="film";const e=EP[id];if(!e){g3("calm",{lit:lit()});app.innerHTML=`<div class="mid"><h1>${lang==="kk"?a+"-аят ашылды":"Аят "+a+" открыт"}</h1><p class="s">${L("История к этой суре ещё не снята. Пока — смысл по словам.")}</p>${line(R(mi(S.m).s,a,a),1)}<button class="go" id="sk">${L("Дальше")}</button></div>`;film.d=done;return}
- P.e[id]=1;save();film.d=done;let i=0;const sh=()=>{const x=e.x[i];if(!x||view!=="film")return;const p=e.x[i-1]||x,t=L(x.t).replace("%T",lang==="kk"?(S?Math.max(1,Math.round(S.el/60))+" минут":"бірнеше минут"):S?(k=>k+(k%10===1&&k%100!==11?" минуту":k%10>1&&k%10<5&&(k%100<11||k%100>14)?" минуты":" минут"))(Math.max(1,Math.round(S.el/60))):"несколько минут");
-  g3(x.v,{cut:!i||p.v!==x.v,from:!i||p.v!==x.v?p.i??0:null,ice:x.i??0,u:x.u??1,l:x.l||0,lit:Object.keys(P.e).length/4});scr();
-  app.innerHTML=`<div class="film ${x.v==="black"?"blk":""}"><div style="overflow:hidden;position:relative">${seg(Object.keys(EP).indexOf(id)+1,4,lang==="kk"?"4-тен "+(Object.keys(EP).indexOf(id)+1)+"-бөлім":"Серия "+(Object.keys(EP).indexOf(id)+1)+" из 4")}<button id="vo" ${lang==="kk"?"hidden":""} aria-pressed="${!mute}" style="position:absolute;right:12px;top:12px;font-size:15px">${mute?L("Голос выкл"):L("Голос вкл")}</button>${scene(x.v,p.i??1,p.u??0,x.l)}</div><div class="cap"><div class="t">${x.a?`<p class="ar">${ay(103,x.a).map(w=>w[0]).join(" ")}</p>`:""}<em>${esc(L(x.w||""))}</em><strong ${x.v==="black"?'style="font-size:40px;text-align:center;padding-top:30px"':""}>${esc(t)}</strong></div><div class="two"><button id="sk">${L("Пропустить")}</button><button id="nx">${i<e.x.length-1?L("Дальше"):L("Готово")}</button></div></div></div>`;
+function film(id,done,words,a){view="film";const e=EP[id];if(!e){g3("calm",{lit:lit()});app.innerHTML=`<div class="mid"><h1>${lang==="kk"?a+"-аят ашылды":"Аят "+a+" открыт"}</h1><p class="s">${L("Смысл по словам. История продолжится чуть дальше.")}</p>${line(R(mi(S.m).s,a,a),1)}<button class="go" id="sk">${L("Дальше")}</button></div>`;film.d=done;return}
+ P.e[id]=1;save();film.d=done;let i=0;const su=+id.split("-")[0],no=eps(su).indexOf(id)+1;const sh=()=>{const x=e.x[i];if(!x||view!=="film")return;const p=e.x[i-1]||x,t=L(x.t).replace("%T",lang==="kk"?(S?Math.max(1,Math.round(S.el/60))+" минут":"бірнеше минут"):S?(k=>k+(k%10===1&&k%100!==11?" минуту":k%10>1&&k%10<5&&(k%100<11||k%100>14)?" минуты":" минут"))(Math.max(1,Math.round(S.el/60))):"несколько минут");
+  g3(x.v,{cut:!i||p.v!==x.v,from:!i||p.v!==x.v?p.i??0:null,ice:x.i??0,u:x.u??1,l:x.l||0,lit:opened(su)/4,pr:x.p||(x.v==="lamp"?"none":"ice"),c:x.c,q:x.q||0,nt:x.k||0});scr();
+  app.innerHTML=`<div class="film ${x.v==="black"?"blk":""}"><div style="overflow:hidden;position:relative">${seg(no,4,lang==="kk"?"4-тен "+no+"-бөлім":"Серия "+no+" из 4")}<button id="vo" ${lang==="kk"?"hidden":""} aria-pressed="${!mute}" style="position:absolute;right:12px;top:12px;font-size:15px">${mute?L("Голос выкл"):L("Голос вкл")}</button>${scene(x.v,p.i??1,p.u??0,x.l,x.p,x.c)}</div><div class="cap"><div class="t">${x.a?`<p class="ar">${ay(su,x.a).map(w=>w[0]).join(" ")}</p>`:""}<em>${esc(L(x.w||""))}</em><strong ${x.v==="black"?'style="font-size:40px;text-align:center;padding-top:30px"':""}>${esc(t)}</strong></div><div class="two"><button id="sk">${L("Пропустить")}</button><button id="nx">${i<e.x.length-1?L("Дальше"):L("Готово")}</button></div></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const I=document.querySelector(".ice"),u=x.u??1,k=x.i??0;if(I){I.style.transform=`scale(${.25+k*.75},${.06+k*.94})`;document.querySelector(".pud").style.transform=`scaleX(${1.15-k*.7})`}const y=document.querySelector(".sun");if(y){y.style.transform=`translate(${70+u*190}px,${46+u*92}px)`;document.querySelector(".sky").style.opacity=u}}));
   clearTimeout(tm);const at=i,min=Math.max(3400,1700+(t.length+(x.a?50:0))*62),t0=Date.now(),nxt=()=>{if(view==="film"&&at===i&&film.d===done)film.n()};
   if(mute||!t||lang==="kk"){hush();tm=setTimeout(nxt,min)}else talk(t).then(ok=>{if(view!=="film"||at!==i||film.d!==done)return;tm=setTimeout(nxt,ok?(x.v==="black"?1800:900)+(x.a?1500:0):Math.max(600,min-(Date.now()-t0)))})};
@@ -188,15 +312,15 @@ function end(){view="end";g3("calm",{ice:.3,u:.9,lit:1});const m=mi(S.m);if(!S.f
  if(S.nw&&!S.hv){S.hv=1;keep();return heartView(rng(M.indexOf(m)),()=>end())}
  const g=P.g.find(x=>x.t===S.fin)||{};if(!S.tk){S.tk=1;talk("Малое, но каждый день. Возвращайся завтра.")}app.innerHTML=`<div class="pad"><h1>${S.win?L("Отрывок ваш"):L("Почти. Завтра закрепим")}</h1><p class="s">${esc(name(m))}. ${L("Следующий повтор")}: ${nice(P.m[m.id].next)}.</p><div class="stat"><div><b>${fmt(S.el)}</b><span class="s">${L("в потоке")}</span></div><div><b>${S.best||0}</b><span class="s">${L("лучшая серия подряд")}</span></div><div><b>${S.h}</b><span class="s">${L("подсказок")}</span></div></div><h2>${L("Хочется ещё матч?")}</h2><div class="two">${[L("Да, хочу ещё"),L("Нет, хватит")].map((x,i)=>`<button data-f="${i}" aria-pressed="${g.f===i}" ${g.f===i?'style="background:var(--sand);color:#2a1508"':""}>${x}</button>`).join("")}</div><button class="go full" id="hm">${L("На рынок")}</button><button class="full" id="br">${L("Перерыв 3 минуты")}</button></div>`}
 function rest(){view="rest";g3("sky",{u:.8});document.body.dataset.v="calm";S=null;keep();const e=Date.now()+18e4;app.innerHTML=`<div class="mid"><h1>${L("Встаньте от телефона")}</h1><div id="t">03:00</div><p>${L("Пройдитесь, потяните спину, посмотрите вдаль.")}</p><button class="go" id="hm">${L("К следующему матчу")}</button></div>`;clearInterval(tm);tm=setInterval(()=>{const l=Math.max(0,(e-Date.now())/1e3);if($("t"))$("t").textContent=fmt(Math.ceil(l));if(!l)clearInterval(tm)},500)}
-function home(){view="home";I=null;g3("hero",{ice:.85,u:.42,lit:Object.keys(P.e).length/4});setTimeout(scr);clearInterval(tm);clearTimeout(tm);G=null;pick=pick||(M.find(m=>!P.m[m.id])||M[0]).id;if(!P.g.some(x=>x.v===2)&&!home.x)pick="103-1";home.x=1;const m=mi(pick),lr=M.filter(x=>P.m[x.id]).sort((a,b)=>P.m[a.id].next<P.m[b.id].next?-1:1),fr=freed().length,ep=Object.keys(EP);
+function home(){view="home";I=null;g3("hero",{ice:.85,u:.42,lit:opened(mi(pick||"103-1").s)/4});setTimeout(scr);clearInterval(tm);clearTimeout(tm);G=null;pick=pick||(M.find(m=>!P.m[m.id])||M[0]).id;if(!P.g.some(x=>x.v===2)&&!home.x)pick="103-1";home.x=1;const m=mi(pick),lr=M.filter(x=>P.m[x.id]).sort((a,b)=>P.m[a.id].next<P.m[b.id].next?-1:1),fr=freed().length,ep=eps(m.s);
  app.innerHTML=`<div class="hero"></div><div class="pad home">${langs()}${P.n?`<div class="day"><p><span>${L("Сегодня с Кораном")}</span><b>${Math.floor((P.t[day()]||0)/60)} / ${P.n.g} ${lang==="kk"?"мин":"мин"}</b></p><div><i style="width:${Math.min(100,(P.t[day()]||0)/.6/P.n.g)}%"></i></div></div>`:""}<h1>${esc(name(m))}</h1><p>${L("Лёд тает. Собирай слова аята по порядку, читай наизусть и открывай историю.")}</p>
  ${S&&!S.fin?`<button class="go" id="cont">${L("Продолжить матч")}</button><button class="full" id="play">${L("Начать заново")}</button>`:`<button class="go" id="play">${L("Играть")}</button>`}<button class="full" id="know">${L("Уже знаю, сразу финал")}</button>
  ${P.n?`<blockquote>${esc(P.n.text)}${P.n.w.length||P.n.own?`<p class="src" style="margin:10px 0 0">${esc([...P.n.w.map(k=>L(WHY.find(x=>x[0]===k)?.[1]||"")),P.n.own].filter(Boolean).join(". "))}</p>`:""}<button id="wre">${L("Изменить намерение и время")}</button></blockquote>`:`<button class="full" id="wre">${L("Начать с намерения")}</button>`}
  <button class="full hb" id="ht"><span>${L("Моё сердце")}</span><b>${lang==="kk"?`${fr} / ${TW} тас түсті`:`упало ${fr} из ${TW} камней`}</b></button>
  <h2>${L("Голос")}</h2><p class="s" id="vs" role="status">${lang==="kk"?"Қазақша дауыс әлі жазылмаған. Хикая әзірге жазумен жүреді.":L("Историю и советы рассказывает дедушка.")}</p><button class="full" style="margin-top:0" id="vt" ${lang==="kk"?"hidden":""}>${mute?L("Включить и проверить"):L("Проверить голос")}</button><button class="full" id="g3b" aria-pressed="${!flat}">${flat?L("3D выключено, включить"):L("3D включено, выключить ради батареи")}</button>
- <h2>${L("История «Продавец льда»")}</h2><div class="list">${ep.map(k=>`<button data-e="${k}" ${P.e[k]?"":"disabled style=opacity:.55"}><span>${esc(L(EP[k].n))}</span><span class="s">${P.e[k]?L("смотреть"):k==="103-9"?L("за всю суру"):lang==="kk"?k.slice(4)+"-аят үшін":"за аят "+k.slice(4)}</span></button>`).join("")}</div><p class="s">${L("Рассказ о продавце приводит ар-Рази в тафсире. Диалог Гостя и Проводника придуман.")}</p>
+ <h2>${lang==="kk"?"«"+L(SN[m.s])+"» хикаясы":"История «"+SN[m.s]+"»"}</h2><div class="list">${ep.map(k=>`<button data-e="${k}" ${P.e[k]?"":"disabled style=opacity:.55"}><span>${esc(L(EP[k].n))}</span><span class="s">${P.e[k]?L("смотреть"):k==="103-9"?L("за всю суру"):lang==="kk"?k.split("-")[1]+"-аят үшін":"за аят "+k.split("-")[1]}</span></button>`).join("")}</div><p class="s">${m.s===103?L("Рассказ о продавце приводит ар-Рази в тафсире. Диалог Гостя и Проводника придуман."):L("Хадисы переданы по смыслу, номера указаны в сериях. Диалог Гостя и Проводника придуман.")}</p>
  ${lr.length?`<h2>${L("Мои уроки")}</h2><p class="s">${L("Повторять можно в любой день, сколько хочешь.")}</p>${lr.map(x=>{const n=P.m[x.id].next<=day();return `<div class="les ${n?"now":""}"><b>${esc(name(x))}</b><span class="s">${n?L("пора повторить"):L("следующий повтор")+" "+nice(P.m[x.id].next)}</span><div class="two"><button data-r="${x.id}">${L("Прочитать наизусть")}</button><button data-full="${x.id}">${L("Пройти заново")}</button></div></div>`}).join("")}`:""}
- <h2>${L("Другие отрывки")}</h2><div class="list">${M.map(x=>`<button data-m="${x.id}" aria-pressed="${x.id===pick}"><span>${esc(name(x))}</span><span class="s">${x.s===103?L("с историей"):L("без истории")}</span></button>`).join("")}</div>
+ <h2>${L("Другие отрывки")}</h2><div class="list">${M.map(x=>`<button data-m="${x.id}" aria-pressed="${x.id===pick}"><span>${esc(name(x))}</span><span class="s">${esc(L(SN[x.s]))}</span></button>`).join("")}</div>
  <div class="stat"><div><b>${Object.keys(P.l).length}</b><span class="s">${L("слов встретили")}</span></div><div><b>≈${pct().toFixed(1).replace(".",",")}%</b><span class="s">${L("текста Корана из этих слов")}</span></div><div><b>${P.g.length}</b><span class="s">${L("матчей")}</span></div></div>
  ${P.g.length?`<button class="full" id="copy">${L("Скопировать мои результаты")}</button>`:""}<p class="s" style="margin-top:14px">${L("Пробная версия. Перевод слов и тексты серий должен проверить устаз.")}</p></div>`}
 app.addEventListener("pointerdown",e=>{const b=e.target.closest(".c");if(b&&G){e.preventDefault();tap(b)}});
