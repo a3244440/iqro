@@ -50,7 +50,7 @@ svg{display:block;width:100%}
 #cnt{font-size:120px;font-weight:700;text-align:center;line-height:1}
 .film{height:100vh;height:100dvh;background:#000;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
 .film svg{height:100%}.cap{min-height:236px;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));background:#120a05;display:flex;flex-direction:column}
-.cap .t{flex:1}.cap .t strong{font-size:23px;line-height:1.28;font-weight:500;display:block}.cap .ar{font-size:27px;line-height:2;text-align:center;color:var(--ice);margin:0}.cap em{font-style:normal;color:var(--sand);font-size:15px}
+.film{touch-action:pan-y;user-select:none;-webkit-user-select:none}.tl{display:flex;gap:4px;margin:4px 0 2px}.tl button{flex:1;min-width:0;min-height:40px;padding:0;background:none;display:grid;align-items:center}.tl i{height:5px;border-radius:3px;background:#fff4}.tl .was i{background:#d8a868}.tl .cur i{background:#ffc94d;height:9px;border-radius:5px}.ctl{grid-template-columns:repeat(3,minmax(0,1fr))}.ctl button{padding-inline:4px;font-size:16px}.cap .t{flex:1}.cap .t strong{font-size:23px;line-height:1.28;font-weight:500;display:block}.cap .ar{font-size:27px;line-height:2;text-align:center;color:var(--ice);margin:0}.cap em{font-style:normal;color:var(--sand);font-size:15px}
 .ice{transition:transform 3.6s linear}.sun{transition:transform 3.6s linear}.pud{transition:transform 3.6s linear}.sky{transition:opacity 3.6s linear}
 .fast .ice,.fast .pud{transition-duration:.18s}
 .dr{animation:dr 1.6s infinite linear}@keyframes dr{from{transform:translateY(0);opacity:1}to{transform:translateY(34px);opacity:0}}
